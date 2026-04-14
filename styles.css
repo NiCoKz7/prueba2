@@ -1,0 +1,287 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BASE ================= */
+body {
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* ================= CONTENEDOR ================= */
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ================= HERO FONDO FIJO ================= */
+.hero {
+  position: fixed;
+  inset: 0;
+  background: url("WhatsApp\ Image\ 2026-02-21\ at\ 16.59.48.jpeg") center / cover no-repeat;
+  filter: blur(40px);
+  transform: scale(1.1);
+  z-index: -2;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.3),
+    rgba(0,0,0,0.85)
+  );
+}
+
+/* ================= PERFIL ================= */
+.profile {
+  margin-bottom: -20px;
+  padding-bottom: 25px;
+  background-color: #000;
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.profile-hero {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+}
+
+.profile-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.1) 40%,
+    rgba(0,0,0,0.7) 75%,
+    rgba(0,0,0,1) 100%
+  );
+}
+
+.profile-info {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+}
+
+.profile-info h1 {
+  font-size: 1.9rem;
+  margin-bottom: 4px;
+}
+
+.username {
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+.bio,
+.email {
+  font-size: 0.9rem;
+  color: #9a9a9a;
+  margin-bottom: 6px;
+  text-decoration: none;
+}
+
+/* ================= ICONOS REDES ================= */
+.social-icons {
+  margin: 16px 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.social {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #222;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.social:hover {
+  transform: scale(1.1);
+}
+
+.social img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* ================= CARDS ================= */
+.cards {
+  margin-top: 5px;
+  padding-bottom: 25px;
+  margin-bottom: -30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  background-color: #000;
+}
+
+.card {
+  position: relative;
+  height: 160px;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.25s ease;
+}
+
+.card:hover {
+  transform: scale(1.002);
+}
+
+.card img {
+  width: 70%;
+  height: 70%;
+  object-fit: cover;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.8),
+    rgba(0,0,0,0.2)
+  );
+}
+
+.card-info {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+}
+
+.card-info h3 {
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+/* CARD DESTACADA */
+.card.featured {
+  grid-column: span 2;
+  height: 180px;
+  border-radius: 20px;
+  border: 2px solid #ff4ecd;
+}
+
+.card.featured img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 16px;
+}
+
+.featured-overlay h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.featured-overlay .badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ff4ecd;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+}
+
+/* ================= CONTACTO ================= */
+.contact {
+  margin-top: 5px;
+  padding: 20px;
+  background-color: #000;
+  padding-bottom: 105px;
+  margin-bottom: -35px;
+}
+
+.contact h2 {
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  color: #bbb;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #1c1c1c;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+textarea {
+  resize: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #ff4ecd, #ff7ad9);
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
